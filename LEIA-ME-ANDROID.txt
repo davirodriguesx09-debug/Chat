@@ -1,0 +1,23 @@
+MOBILEBOOST — ENVIO PELO CELULAR ANDROID
+
+Este projeto inclui o script enviar-github.sh para enviar a pasta inteira ao GitHub pelo Termux.
+
+1) Instale o Termux preferencialmente pelo F-Droid ou GitHub oficial do projeto Termux.
+2) No Termux, permita acesso aos arquivos:
+   termux-setup-storage
+3) Extraia este ZIP usando o gerenciador de arquivos/ZArchiver para uma pasta acessível, por exemplo Download/MobileBoost-Fabric-1.21.11.
+4) No Termux, instale as ferramentas:
+   pkg update && pkg install git unzip -y
+5) Entre na pasta extraída (ajuste o caminho se extraiu em outro local):
+   cd ~/storage/downloads/MobileBoost-Fabric-1.21.11
+6) Execute:
+   bash enviar-github.sh
+7) Cole a URL HTTPS do seu repositório GitHub.
+8) Se o Git pedir credenciais, informe seu nome de usuário GitHub e um Personal Access Token com permissão Contents: Read and write para aquele repositório. A senha normal da conta GitHub não funciona.
+9) Depois do envio, abra o repositório no GitHub > Actions para acompanhar a compilação. Baixe o arquivo JAR em Artifacts quando a execução terminar com sucesso.
+
+IMPORTANTE:
+- Crie antes um repositório no GitHub. Pode ser vazio ou já conter arquivos.
+- Nunca envie seu token para outra pessoa nem o coloque dentro de arquivos do projeto.
+- Se o GitHub pedir autenticação, o campo Password aceita o token, não a senha normal.
+- O script copia também arquivos ocultos, como .github/workflows/build.yml.

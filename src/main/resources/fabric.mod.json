@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "mobileboost",
+  "version": "${version}",
+  "name": "MobileBoost",
+  "description": "Assistente de desempenho client-side para Minecraft Java no Android via Zalith Launcher.",
+  "authors": ["MobileBoost Team"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "br.com.mobileboost.client.MobileBoostClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "=1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
