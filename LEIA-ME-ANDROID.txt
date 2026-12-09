@@ -21,3 +21,6 @@ IMPORTANTE:
 - Nunca envie seu token para outra pessoa nem o coloque dentro de arquivos do projeto.
 - Se o GitHub pedir autenticação, o campo Password aceita o token, não a senha normal.
 - O script copia também arquivos ocultos, como .github/workflows/build.yml.
+
+
+Atualização 0.2.1: corrigido o import e o método de registro das teclas de atalho do Fabric.

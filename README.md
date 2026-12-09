@@ -79,3 +79,8 @@ Arquivo: `config/mobileboost.json`. As opções do usuário e os valores origina
 ## Relato de problemas
 
 Se o jogo fechar, envie o `latest.log` e, se existir, o crash report da instância do Zalith. Para comparar aparelhos, use a mesma versão do Minecraft, mesmo mundo/servidor, mesma distância inicial e mesma configuração de renderer no launcher.
+
+
+## Correção 0.2.1
+
+Ajustado o registro das teclas de atalho para usar a API correta do Fabric (`KeyBindingHelper`, pacote `client.keybinding.v1`). Esta versão corrige o erro de compilação observado no GitHub Actions na classe `MobileBoostClient.java`.

@@ -5,7 +5,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -24,8 +24,8 @@ public final class MobileBoostClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("mobileboost", "main"));
-        openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mobileboost.open_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, category));
-        toggleAutoKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mobileboost.toggle_auto", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_P, category));
+        openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.mobileboost.open_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, category));
+        toggleAutoKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.mobileboost.toggle_auto", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_P, category));
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
                 ClientCommandManager.literal("mobileboost").executes(context -> {
