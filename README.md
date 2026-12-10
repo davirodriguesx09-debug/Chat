@@ -6,11 +6,13 @@ Mod client-side de otimização para Minecraft Java no Android, desenvolvido com
 
 - HUD minimalista roxo com FPS e estado do modo automático.
 - Tela de configurações compacta, com botões grandes e compatíveis com toque.
+- Atalho **MobileBoost** adicionado diretamente à tela nativa **Opções → Configurações de vídeo** do Minecraft, sem substituir a tela original.
 - Comando de chat `/mobileboost` para abrir o painel sem teclado físico.
 - Tecla `O` para abrir o painel e `P` para alternar o modo automático (remapeáveis em Controles).
 - Perfis Eco, Equilibrado e Qualidade.
 - Detecção conservadora de perfil por recursos que a JVM realmente expõe: quantidade de processadores e heap máximo configurado no launcher.
 - Ajuste gradual de distância de renderização com base em amostras de FPS, com intervalo de 10 segundos para evitar mudanças constantes.
+- Monitor de FPS com média e menor amostra válida em janelas de 10 segundos; amostras sem FPS válido não contaminam a média.
 - Ajustes reversíveis de distância de simulação, distância de entidades, partículas, nuvens e sombras.
 - Ponto de restauração salvo em `config/mobileboost.json`, inclusive entre reinicializações.
 - GitHub Actions para compilar o JAR automaticamente após enviar o projeto.
@@ -57,7 +59,7 @@ O JAR remapeado fica em `build/libs/`.
 
 1. Crie/abra a instância **Minecraft 1.21.11 + Fabric**.
 2. Instale o Fabric API `0.141.7+1.21.11` na mesma instância.
-3. Coloque `mobileboost-0.2.0.jar` na pasta `mods` dessa instância.
+3. Coloque `mobileboost-0.3.0.jar` na pasta `mods` dessa instância.
 4. Inicie o jogo. A HUD compacta aparece no canto superior esquerdo.
 5. Digite `/mobileboost` no chat para abrir o painel. Também pode usar `O` com teclado ou remapear a tecla em Controles.
 
@@ -81,6 +83,13 @@ Arquivo: `config/mobileboost.json`. As opções do usuário e os valores origina
 Se o jogo fechar, envie o `latest.log` e, se existir, o crash report da instância do Zalith. Para comparar aparelhos, use a mesma versão do Minecraft, mesmo mundo/servidor, mesma distância inicial e mesma configuração de renderer no launcher.
 
 
-## Correção 0.2.1
+## Atualização 0.3.0
 
-Ajustado o registro das teclas de atalho para usar a API correta do Fabric (`KeyBindingHelper`, pacote `client.keybinding.v1`). Esta versão corrige o erro de compilação observado no GitHub Actions na classe `MobileBoostClient.java`.
+- Integração do atalho MobileBoost na tela nativa de Configurações de vídeo por meio do evento oficial `ScreenEvents.AFTER_INIT` do Fabric Screen API. A tela vanilla continua intacta; o botão abre o painel do mod.
+- Correção do cálculo de menor FPS: agora registra o menor valor válido da janela de amostragem, em vez de apenas o último FPS da janela.
+- Mantida a API correta de teclas (`KeyBindingHelper`, pacote `client.keybinding.v1`) corrigida na versão 0.2.1.
+- O projeto continua sem Mixins invasivos, sem chamadas privadas do Zalith e sem alterações no driver/Android.
+
+## Verificação
+
+O workflow do GitHub Actions executa `clean build` com Java 21 e Gradle 9.2.1. A compilação deve ser considerada aprovada somente quando a execução **Build MobileBoost** terminar com sucesso. O ambiente de preparação deste ZIP não possui acesso de rede ao Maven Central/Fabric Maven, portanto não foi possível executar a mesma resolução de dependências localmente nesta sessão.

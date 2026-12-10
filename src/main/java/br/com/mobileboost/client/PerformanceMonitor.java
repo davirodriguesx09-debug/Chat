@@ -11,6 +11,7 @@ public final class PerformanceMonitor {
     private long lastSample;
     private long fpsTotal;
     private int sampleCount;
+    private int windowMinimum = Integer.MAX_VALUE;
     private int consecutiveLowSamples;
     private int consecutiveHighSamples;
 
@@ -23,13 +24,17 @@ public final class PerformanceMonitor {
         long used = runtime.totalMemory() - runtime.freeMemory();
         long max = Math.max(1, runtime.maxMemory());
         memoryPercent = (int) Math.min(100, (used * 100L) / max);
-        fpsTotal += fps;
-        sampleCount++;
+        if (fps > 0) {
+            fpsTotal += fps;
+            windowMinimum = Math.min(windowMinimum, fps);
+            sampleCount++;
+        }
         if (sampleCount >= 10) {
             averageFps = (int) (fpsTotal / sampleCount);
-            lowFps = fps;
+            lowFps = windowMinimum == Integer.MAX_VALUE ? 0 : windowMinimum;
             fpsTotal = 0;
             sampleCount = 0;
+            windowMinimum = Integer.MAX_VALUE;
         }
         if (fps > 0 && fps < 28) { consecutiveLowSamples++; consecutiveHighSamples = 0; }
         else if (fps >= 48) { consecutiveHighSamples++; consecutiveLowSamples = 0; }

@@ -14,7 +14,9 @@ SOURCE_DIR="$(cd "$(dirname "$0")" && pwd)"
 echo ""
 echo "=== MobileBoost | Envio para GitHub ==="
 echo ""
-read -r -p "Cole a URL HTTPS do repositório (ex.: https://github.com/usuario/MobileBoost.git): " REPO_URL
+DEFAULT_REPO="https://github.com/davirodriguesx09-debug/Chat.git"
+read -r -p "URL do repositório [$DEFAULT_REPO]: " REPO_URL
+REPO_URL="${REPO_URL:-$DEFAULT_REPO}"
 if [[ ! "$REPO_URL" =~ ^https://github\.com/[^/]+/[^/]+([.]git)?$ ]]; then
   echo "URL inválida. Use a URL HTTPS de um repositório GitHub."
   exit 1
@@ -50,10 +52,11 @@ if git diff --cached --quiet; then
   exit 0
 fi
 
-git commit -m "Add MobileBoost Fabric 1.21.11 project"
+git commit -m "Update MobileBoost to 0.3.0 - Video Settings integration"
 echo ""
 echo "Agora o GitHub pode pedir seu usuário e um Personal Access Token."
-echo "No campo de senha, use o token do GitHub (não a senha normal da conta)."
+echo "No campo de senha, use seu token com permissões de conteúdo do repositório e Actions/workflows, se o push alterar workflows."
+echo "Nunca cole o token aqui no chat nem compartilhe em prints."
 echo ""
 git push -u origin HEAD
 

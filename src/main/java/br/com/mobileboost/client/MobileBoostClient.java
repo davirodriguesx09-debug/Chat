@@ -6,9 +6,12 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -26,6 +29,21 @@ public final class MobileBoostClient implements ClientModInitializer {
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("mobileboost", "main"));
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.mobileboost.open_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, category));
         toggleAutoKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.mobileboost.toggle_auto", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_P, category));
+
+        // Add a native entry point to Minecraft's Video Settings screen.
+        // The simple-name check avoids linking against a screen class that may be
+        // renamed by mappings while keeping this integration isolated and optional.
+        ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
+            if (!screen.getClass().getSimpleName().equals("VideoSettingsScreen")) return;
+            int buttonWidth = Math.min(132, Math.max(104, scaledWidth - 16));
+            int buttonX = Math.max(4, scaledWidth - buttonWidth - 8);
+            int buttonY = 8;
+            Button entry = Button.builder(Component.literal("MobileBoost"), button ->
+                    client.setScreen(new MobileBoostScreen(screen, CONFIG, PROFILE, OPTIMIZER)))
+                    .bounds(buttonX, buttonY, buttonWidth, 20)
+                    .build();
+            Screens.getButtons(screen).add(entry);
+        });
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
                 ClientCommandManager.literal("mobileboost").executes(context -> {

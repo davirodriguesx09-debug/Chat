@@ -24,3 +24,10 @@ IMPORTANTE:
 
 
 Atualização 0.2.1: corrigido o import e o método de registro das teclas de atalho do Fabric.
+
+
+ATUALIZAÇÃO 0.3.0
+- O botão MobileBoost aparece dentro de Opções > Configurações de vídeo.
+- O painel antigo também continua acessível pelo comando /mobileboost e pela tecla O.
+- O envio pelo Termux atualiza o mesmo repositório GitHub configurado no script.
+- Depois do push, confira Actions. Só instale o JAR se Build MobileBoost terminar com sucesso.
